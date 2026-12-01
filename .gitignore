@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Secrets: passwords, Atlas URL, JWT secret
+.env
+.env.*
+!.env.example
+
+# Build output (Render builds it again)
+dist/
+build/
+
+# Claude app settings
+.claude/
+
+# Logs and test reports
+*.log
+npm-debug.log*
+logs/
+coverage/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
