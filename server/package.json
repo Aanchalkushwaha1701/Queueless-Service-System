@@ -8,6 +8,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed": "node src/seed.js --force",
+    "reset-password": "node src/resetPassword.js",
     "test": "node --test --test-force-exit --test-timeout=30000 tests/api.test.js"
   },
   "dependencies": {

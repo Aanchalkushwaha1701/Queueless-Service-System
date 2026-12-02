@@ -55,6 +55,15 @@ Run `npm run seed` to wipe the database and load the demo data and logins below,
 Server settings live in `server/.env` (copy `server/.env.example`): `PORT`, `MONGO_URI`, `SEED_DEMO`,
 `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGINS`.
 
+### Forgot a password?
+
+Reset any account (admin, staff or customer) from the terminal. It uses `MONGO_URI` from
+`server/.env`, so it works on local MongoDB and on Atlas. The new password is typed at a hidden prompt.
+
+```bash
+npm run reset-password --prefix server -- admin@example.com
+```
+
 ### Demo logins
 
 | Role | Email | Password |
