@@ -2,13 +2,63 @@
 
 *Smart Queues. Less Waiting. Better Service.*
 
-B.Tech CSE Design Project · Roorkee Institute of Technology
-Team: Praveen Kumar, Aanchal Kushwaha, Ayushi Yadav · Guide: Bhanu Priya
+
 
 A full-stack web app that turns a physical line into a managed digital queue:
 customers take tokens from any device and see their live position and estimated wait,
 staff run their counter with Call Next / Start / Complete / Skip, and admins configure
 services, counters and staff and see analytics. Updates are pushed live with Socket.IO.
+
+## Live demo
+
+**Deployed app:** _add the Render link here_ (e.g. `https://queueless-service-system.onrender.com`)
+
+> Hosted on Render's free plan: after 15 minutes without visitors the server sleeps,
+> so the first page load can take 30–60 seconds.
+
+### Admin login
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | Aaanchal002@gmail.com | Aanchal1701 |
+
+Staff logins are created by the admin (Admin → **Staff** tab). Customers sign up themselves
+from the **Customer** tab on the login page.
+
+## How to use
+
+### Admin: set up the place
+
+1. Open the app → **Login** → **Admin** tab → sign in with the admin login above.
+2. **Services** tab: add each service (name, one-letter code, average minutes).
+   Use **✎ Edit** to rename a service and **Pause / Activate** to stop or allow new tokens.
+3. **Staff** tab: create a login (name, email, password) for each staff member and share it with them.
+4. **Counters** tab: **+ Add counter**, pick the services it handles, choose the staff member
+   from the dropdown and press **Open**. Use **✎ Edit** to rename a counter.
+5. **Overview** tab: live counters, tokens by service and by hour, average wait,
+   and **Issue walk-in token** for a customer without a phone.
+6. **Audit** tab: who did what and when.
+
+### Staff: run a counter
+
+1. **Login** → **Staff** tab → sign in with the email and password the admin gave you.
+2. **Open counter** (close it for a break).
+3. **Call Next** calls the customer who has waited longest for your counter's services.
+4. **Start** when they reach the counter, **Complete** when done, or **Skip / No-show**
+   if they don't come. A skipped customer can be **Requeued** once.
+
+### Customer: take a token
+
+1. **Login** → **Customer** tab → **Create an account** (first time) or sign in.
+2. Pick a service and take a token (e.g. `A-105`).
+3. Watch your live position and estimated wait. Press **🔔 Enable turn alerts** to get a
+   browser notification when you are called.
+4. When it's your turn, the screen shows which counter to go to. You can also cancel your token.
+
+### Display board
+
+Open **/display** on a TV or big screen near the counters. It shows the "Now serving" token at
+each counter and needs no login.
 
 ## Tech stack
 
@@ -95,7 +145,7 @@ Set a long random `JWT_SECRET` and `NODE_ENV=production` in production.
 ## Tests
 
 ```bash
-npm test                # 20 API tests against a separate queueless_test database
+npm test                # 23 API tests against a separate queueless_test database
 postman collection run postman/QueueLess.postman_collection.json --env-var baseUrl=http://localhost:5000
 ```
 
@@ -179,7 +229,8 @@ queueless-mern/
 │   │   ├── models/index.js     Users, Services, Counters, Queues, Tokens, Notifications, AuditLog
 │   │   ├── middleware/         JWT auth + roles, error handler
 │   │   ├── services/           tokenService (state machine, Call Next), eta, realtime
-│   │   └── routes/             auth, services, tokens, staff, admin, display
+│   │   ├── resetPassword.js    npm run reset-password (forgotten passwords)
+│   │   └── routes/             setup, auth, services, tokens, staff, admin, display
 │   └── tests/api.test.js
 ├── client/
 │   └── src/
